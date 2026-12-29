@@ -20,7 +20,9 @@ jobs:
           OUTPUT=$(./target/release/spectra ./target/release/spectra)
           echo "$OUTPUT"
       - name: JSON output works
-        run: ./target/release/spectra ./target/release/spectra --json | python3 -c "import json,sys; d=json.load(sys.stdin); print(f'findings: {len(d[\"findings\"])}')"
+        run: |
+          ./target/release/spectra ./target/release/spectra --json > /tmp/spectra-report.json
+          python3 -c 'import json; d=json.load(open("/tmp/spectra-report.json")); print(f"findings: {len(d[\"findings\"])}")'
   test-macos:
     runs-on: macos-latest
     steps:
