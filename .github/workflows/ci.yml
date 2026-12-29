@@ -22,7 +22,11 @@ jobs:
       - name: JSON output works
         run: |
           ./target/release/spectra ./target/release/spectra --json > /tmp/spectra-report.json
-          python3 -c 'import json; d=json.load(open("/tmp/spectra-report.json")); print(f"findings: {len(d[\"findings\"])}")'
+          python3 << 'PYEOF'
+          import json
+          d = json.load(open("/tmp/spectra-report.json"))
+          print(f"findings: {len(d['findings'])}")
+          PYEOF
   test-macos:
     runs-on: macos-latest
     steps:
